@@ -11,5 +11,5 @@ const blogSchema : Schema = new Schema({
 })
 
 const Blog = models.Blog || model('Blog' , blogSchema)
-g
+
 export default Blog
