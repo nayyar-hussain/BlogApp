@@ -1,56 +1,75 @@
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ConnectToDatabase } from "@/lib/Database";
 import Blog from "@/Model/Blog";
-import User from "@/Model/User";
+import User from "@/Model/User"; // ← Ye import important hai (MissingSchemaError fix)
 import Image from "next/image";
+import { notFound } from "next/navigation";
 
 async function page({ params }: { params: { id: string } }) {
-  await ConnectToDatabase()
-  const { id } = await params;
-  const blogs = await Blog.findById(id).populate("userId");
+  await ConnectToDatabase();
+
+  const { id } = params; // ← await HATAYA – ye sahi hai!
+
+  const blog = await Blog.findById(id).populate("userId");
+
+  // Agar blog nahi mila → 404 page dikhao
+  if (!blog) {
+    notFound();
+  }
+
+  // Safe fallback agar user delete ho gaya ho
+  const user = blog.userId || {
+    name: "Deleted User",
+    email: "unknown@example.com",
+    imageUrl: null,
+  };
+
   return (
-    <div>
-      <Card className="md:w-[400px] rounded-2xl shadow-md px-2">
+    <div className="flex justify-center items-center min-h-screen p-4 bg-gray-50">
+      <Card className="md:w-[400px] rounded-2xl shadow-lg">
         <div className="h-40 w-full overflow-hidden rounded-t-2xl">
           <Image
             src={
-              blogs.imageUrl ||
+              blog.imageUrl ||
               "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee"
             }
-            alt="cover"
-            className="h-full w-full object-cover"
-            width={400} // realistic width of the card
+            alt="Blog cover"
+            width={400}
             height={160}
-            placeholder="empty"
+            className="h-full w-full object-cover"
+            priority
           />
         </div>
 
         <CardHeader className="flex flex-row items-center gap-4">
           <Avatar className="h-12 w-12">
-            <Image
-              src={blogs.userId.imageUrl}
-              alt="user"
-              width={48}
-              height={48}
-              className="rounded-full"
-            />
-            <AvatarFallback>NH</AvatarFallback>
+            {user.imageUrl ? (
+              <Image
+                src={user.imageUrl}
+                alt="User avatar"
+                width={48}
+                height={48}
+                className="rounded-full object-cover"
+              />
+            ) : (
+              <AvatarFallback>
+                {user.name.charAt(0).toUpperCase()}
+              </AvatarFallback>
+            )}
           </Avatar>
 
           <div>
-            <CardTitle className="text-lg">{blogs.userId.name}</CardTitle>
-            <p className="text-sm text-muted-foreground">
-              {blogs.userId.email}
-            </p>
+            <CardTitle className="text-lg">{user.name}</CardTitle>
+            <p className="text-sm text-muted-foreground">{user.email}</p>
           </div>
         </CardHeader>
 
         <CardContent>
-          <h3 className="font-semibold text-base mb-1">{blogs.title}</h3>
-          <p className="text-sm text-muted-foreground ">{blogs.description}</p>
-        
+          <h3 className="font-semibold text-base mb-2">{blog.title}</h3>
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            {blog.description}
+          </p>
         </CardContent>
       </Card>
     </div>
