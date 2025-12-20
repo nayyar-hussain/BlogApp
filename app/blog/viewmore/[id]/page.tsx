@@ -1,10 +1,12 @@
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ConnectToDatabase } from "@/lib/Database";
 import Blog from "@/Model/Blog";
 import Image from "next/image";
 
 async function page({ params }: { params: { id: string } }) {
+  await ConnectToDatabase()
   const { id } =  params;
   const blogs = await Blog.findById(id).populate("userId");
   return (
