@@ -7,7 +7,7 @@ import Image from "next/image";
 
 async function page({ params }: { params: { id: string } }) {
   await ConnectToDatabase()
-  const { id } =  params;
+  const { id } = await params;
   const blogs = await Blog.findById(id).populate("userId");
   return (
     <div>
