@@ -5,7 +5,7 @@ import Blog from "@/Model/Blog";
 import Image from "next/image";
 
 async function page({ params }: { params: { id: string } }) {
-  const { id } = await params;
+  const { id } =  params;
   const blogs = await Blog.findById(id).populate("userId");
   return (
     <div>

@@ -39,7 +39,6 @@ export const authOption : NextAuthOptions = {
         async jwt({token , user})  {
 
                 if(user?.email){
-                    await ConnectToDatabase()
                     const isExist = await User.findOne({email : user.email})
                     if(isExist){
                         token.id = isExist._id.toString()

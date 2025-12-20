@@ -1,11 +1,15 @@
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { headers } from "next/headers";
 import Image from "next/image";
 import Link from "next/link";
 
 async function page() {
-  const res = await fetch("http://localhost:3000//api/blog", {
+  const host = (await headers()).get('host') || 'localhost:3000'
+  const protocol = process.env.NODE_ENV === 'production' ? 'https' : 'http'
+  const baseUrl = `${protocol}://${host}`
+  const res = await fetch(`${baseUrl}/api/blog`, {
     cache: "no-store",
   });
   const data = await res.json();
