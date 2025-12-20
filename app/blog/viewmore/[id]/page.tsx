@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ConnectToDatabase } from "@/lib/Database";
 import Blog from "@/Model/Blog";
+import User from "@/Model/User";
 import Image from "next/image";
 
 async function page({ params }: { params: { id: string } }) {
