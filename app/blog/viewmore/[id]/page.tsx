@@ -9,7 +9,7 @@ import { notFound } from "next/navigation";
 async function page({ params }: { params: { id: string } }) {
   await ConnectToDatabase();
 
-  const { id } = params; // ← await HATAYA – ye sahi hai!
+  const { id } = await params; // ← await HATAYA – ye sahi hai!
 
   const blog = await Blog.findById(id).populate("userId");
 
