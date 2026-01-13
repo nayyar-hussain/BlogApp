@@ -1,7 +1,6 @@
 import AdminBlogTable from '@/Component/AdminBlogTable'
 import { ConnectToDatabase } from '@/lib/Database'
 import Blog from '@/Model/Blog'
-import User from '@/Model/User';
 
 export const dynamic = 'force-dynamic';  // Prerendering disable → build pass
 export const revalidate = 0;
