@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import '../Model/Blog'
 
 const MONGODB_URI = process.env.MONGODB_URI!
 

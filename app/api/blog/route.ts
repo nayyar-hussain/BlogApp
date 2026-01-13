@@ -64,6 +64,7 @@ export async function PUT(req : NextRequest) {
     if(!title  || !slug || !description || !imageUrl || !publicId) {
         return NextResponse.json({status : 404})
     }
+    await ConnectToDatabase()
 
     await Blog.findByIdAndUpdate(id , {title , slug , description , imageUrl , publicId} , {new : true})
 
